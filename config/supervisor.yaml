@@ -1,1 +1,55 @@
-# All supervisor numbers live here (filled in step 2).
+# APEX supervisor: every number in one place.
+#
+#   TBD (decision N) = one of the 4 open decisions; starting value, change it when decided
+#   ?                = proposal from the plan PDF, to agree at the team meeting
+#   (no mark)        = fixed by a contract or by physics
+#
+# Every key must be here: config.py refuses a missing or a misspelled key.
+
+# ---------- loop ----------
+rate_hz: 50                    # ? supervisor ticks per second
+
+# ---------- the 4 rules ----------
+clean_time_s: 1.0              # ? go back to a better state only after this long clean
+limited_max_s: 3.0             # ? LIMITED for longer than this -> RECOVERY
+
+# ---------- Fatma: /state_estimate ----------
+state_silence_enabled: true    # TBD (decision 3) use the silence check at all
+state_silence_s: 0.5           # TBD (decision 3) no message for this long ->
+state_silence_state: RECOVERY  # TBD (decision 3) ... this state: RECOVERY or SAFE_STOP
+crash_bit: null                # bit number of CRASH in flags  (Fatma will tell us)
+spin_bit: null                 # bit number of SPIN in flags   (Fatma will tell us)
+stall_bit: null                # bit number of STALL in flags  (Fatma will tell us)
+
+# ---------- Fatma: /obstacles/fused ----------
+obstacles_limited_s: 0.43      # no message for this long -> LIMITED
+obstacles_silence_s: 1.0       # ? no message for this long -> SAFE_STOP
+
+# ---------- Marwan: /drive_proposed ----------
+mpc_limited_s: 0.030           # TBD (decision 1) MPC silent this long -> LIMITED
+mpc_recovery_s: 0.100          # TBD (decision 1) MPC silent this long -> RECOVERY
+max_steer_rad: 0.4             # |steering| above this = bad command -> RECOVERY
+min_accel_mps2: -3.0           # acceleration below this = bad command -> RECOVERY
+max_accel_mps2: 2.0            # acceleration above this = bad command -> RECOVERY
+
+# ---------- Planning (Ehab): reference + T6/T7 ----------
+reference_silence_s: 0.3       # ? no reference / T6 result this long -> RECOVERY
+limited_speed_cap_mps: 2.0     # TBD (decision 2) Planning's speed cap in LIMITED
+limited_wall_margin_m: 0.35    # TBD (decision 2) Planning's wall margin in LIMITED (normal 0.25)
+
+# ---------- Fayrouz: backup node ----------
+backup_silence_s: 0.2          # ? backup silent this long while it should drive -> SAFE_STOP
+
+# ---------- return to the MPC (scenario D, all must hold) ----------
+return_ok_time_s: 1.0          # ? everything OK for this long
+return_max_ey_m: 0.20          # ? |e_y - e_y_ref| below this
+return_max_epsi_rad: 0.30      # ? |e_psi| below this
+return_min_speed_mps: 0.5      # the MPC model does not work below this speed
+
+# ---------- SAFE_STOP -> STOPPED ----------
+standstill_speed_mps: 0.05     # ? slower than this ...
+standstill_time_s: 0.5         # ? ... for this long = the car stands still
+
+# ---------- who brakes ----------
+stop_by: supervisor            # TBD (decision 4) supervisor (sends brake itself) or controller (MPC brakes)
+brake_decel_mps2: 3.0          # ? how hard the supervisor's brake command brakes
