@@ -3,12 +3,18 @@
 <package format="3">
   <name>apex_supervisor</name>
   <version>0.1.0</version>
-  <description>APEX supervisor: flags in, one state out, one command out on /drive.</description>
+  <description>APEX supervisor: flags in, one state out, one command out on /pre_drive.</description>
   <maintainer email="planning@apex.invalid">APEX planning (Ehab)</maintainer>
   <license>MIT</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>ackermann_msgs</exec_depend>
+  <exec_depend>apex_msgs</exec_depend>
+  <exec_depend>apex_planning_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 

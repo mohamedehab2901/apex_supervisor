@@ -34,6 +34,7 @@ def test_real_yaml_loads_with_the_starting_values():
     assert cfg.stop_by == "supervisor"
     # Fatma's bits are not known yet
     assert cfg.crash_bit is None and cfg.spin_bit is None and cfg.stall_bit is None
+    assert cfg.off_track_bit == 6            # from her StateEstimate.msg
 
 
 def test_missing_key_is_refused(tmp_path):
@@ -68,9 +69,14 @@ def test_silence_state_must_be_recovery_or_safe_stop(tmp_path):
 
 def test_same_bit_twice_is_refused(tmp_path):
     with pytest.raises(ValueError, match="crash_bit"):
-        load_config(write_changed_yaml(tmp_path, crash_bit=8, spin_bit=8))
+        load_config(write_changed_yaml(tmp_path, crash_bit=12, spin_bit=12))
 
 
 def test_bits_can_be_set(tmp_path):
-    cfg = load_config(write_changed_yaml(tmp_path, crash_bit=8, spin_bit=9, stall_bit=10))
-    assert (cfg.crash_bit, cfg.spin_bit, cfg.stall_bit) == (8, 9, 10)
+    cfg = load_config(write_changed_yaml(tmp_path, crash_bit=12, spin_bit=13, stall_bit=14))
+    assert (cfg.crash_bit, cfg.spin_bit, cfg.stall_bit) == (12, 13, 14)
+
+
+def test_bit_above_15_is_refused(tmp_path):            # flags is uint16
+    with pytest.raises(ValueError, match="0..15"):
+        load_config(write_changed_yaml(tmp_path, crash_bit=16))

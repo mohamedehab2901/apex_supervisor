@@ -15,12 +15,12 @@ setup(
     zip_safe=True,
     maintainer="APEX planning (Ehab)",
     maintainer_email="planning@apex.invalid",
-    description="APEX supervisor: flags in, one state out, one command out on /drive.",
+    description="APEX supervisor: flags in, one state out, one command out on /pre_drive.",
     license="MIT",
     tests_require=["pytest"],
     entry_points={
         "console_scripts": [
-            # added in step 6:  "supervisor = apex_supervisor.node:main",
+            "supervisor = apex_supervisor.node:main",
         ],
     },
 )

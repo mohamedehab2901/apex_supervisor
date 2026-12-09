@@ -17,9 +17,10 @@ limited_max_s: 3.0             # ? LIMITED for longer than this -> RECOVERY
 state_silence_enabled: true    # TBD (decision 3) use the silence check at all
 state_silence_s: 0.5           # TBD (decision 3) no message for this long ->
 state_silence_state: RECOVERY  # TBD (decision 3) ... this state: RECOVERY or SAFE_STOP
-crash_bit: null                # bit number of CRASH in flags  (Fatma will tell us)
+crash_bit: null                # bit number of CRASH in flags  (Fatma will tell us; free bits: 12..15)
 spin_bit: null                 # bit number of SPIN in flags   (Fatma will tell us)
 stall_bit: null                # bit number of STALL in flags  (Fatma will tell us)
+off_track_bit: 6               # FLAG_OFF_TRACK = 64 = bit 6 in her StateEstimate.msg
 
 # ---------- Fatma: /obstacles/fused ----------
 obstacles_limited_s: 0.43      # no message for this long -> LIMITED

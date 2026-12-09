@@ -30,6 +30,7 @@ class Config:
     crash_bit: Optional[int]
     spin_bit: Optional[int]
     stall_bit: Optional[int]
+    off_track_bit: Optional[int]
     # Fatma: /obstacles/fused
     obstacles_limited_s: float
     obstacles_silence_s: float
@@ -101,10 +102,10 @@ def _check(cfg):
     if cfg.stop_by not in ("supervisor", "controller"):
         problems.append("stop_by must be 'supervisor' or 'controller'")
 
-    # Fatma's bits: unknown (null) for now, else 0..31 and all different
-    bits = [b for b in (cfg.crash_bit, cfg.spin_bit, cfg.stall_bit) if b is not None]
-    if any(not 0 <= b <= 31 for b in bits) or len(bits) != len(set(bits)):
-        problems.append("crash_bit / spin_bit / stall_bit must be null or different numbers 0..31")
+    # Fatma's bits: unknown (null) for now, else 0..15 (flags is uint16) and all different
+    bits = [b for b in (cfg.crash_bit, cfg.spin_bit, cfg.stall_bit, cfg.off_track_bit) if b is not None]
+    if any(not 0 <= b <= 15 for b in bits) or len(bits) != len(set(bits)):
+        problems.append("crash_bit / spin_bit / stall_bit / off_track_bit must be null or different numbers 0..15")
 
     if problems:
         raise ValueError("supervisor.yaml: " + "; ".join(problems))

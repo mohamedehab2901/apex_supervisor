@@ -21,7 +21,7 @@ class State(IntEnum):
 
 
 class Driver(Enum):
-    """Whose command the switch copies to /drive."""
+    """Whose command the switch copies to /pre_drive."""
     MPC = "mpc"        # Marwan's command from /drive_proposed
     BACKUP = "backup"  # Fayrouz's command from /apex/backup/drive
     BRAKE = "brake"    # the supervisor's own brake command
